@@ -6,12 +6,19 @@ import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 import "./globals.css";
 
-// Self-hosted (OFL-1.1, see src/fonts) so builds never depend on reaching Google Fonts.
-const bricolage = localFont({
-  variable: "--font-bricolage",
+// Self-hosted (OFL-1.1, see src/fonts): the reference's families, no Google Fonts fetch at build.
+const sansFlex = localFont({
+  variable: "--font-sans-flex",
   display: "swap",
-  src: "../fonts/bricolage-grotesque-latin-wght-normal.woff2",
-  weight: "200 800",
+  src: "../fonts/google-sans-flex-latin-wght-normal.woff2",
+  weight: "1 1000",
+});
+
+const sansCode = localFont({
+  variable: "--font-sans-code",
+  display: "swap",
+  src: "../fonts/google-sans-code-latin-wght-normal.woff2",
+  weight: "300 800",
 });
 
 export const metadata: Metadata = {
@@ -32,14 +39,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#21164a" },
-    { media: "(prefers-color-scheme: dark)", color: "#100c22" },
+    { color: "#000000" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" id="top" className={`${bricolage.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" id="top" className={`${sansFlex.variable} ${sansCode.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
