@@ -1,95 +1,102 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
-import { JoinBanner } from "@/components/JoinBanner";
+import { CalendarDays, MapPin, Users } from "lucide-react";
 import { RouteButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
-import { Container, SectionHeading } from "@/components/SectionHeading";
+import { Container, Panel } from "@/components/SectionHeading";
 import { TileStrip } from "@/components/TileStrip";
 import { events } from "@/data/events";
 import { site } from "@/data/site";
+import { team } from "@/data/team";
 
 export const metadata: Metadata = {
-  title: "Cavendish University Uganda",
+  title: "About Cavendish University Uganda",
   description: `Our home campus: ${site.university}, ${site.address}.`,
 };
 
 export default function CavendishPage() {
   const venues = [...new Set(events.map((e) => e.venue))];
+  const facts = [
+    { k: "City", v: "Kampala", s: "Uganda", c: "text-green-ink" },
+    { k: "Address", v: "Plot 1469", s: "Ggaba Road", c: "text-orange" },
+    { k: "Chapter Launch", v: "25 Nov 2026", s: "Introduction to AWS", c: "text-blue-ink" },
+    { k: "Core Team", v: String(team.length), s: "Student builders", c: "text-purple" },
+  ];
 
   return (
     <>
       <PageHero
-        kicker="Home campus"
+        kicker="Host University"
         title={site.university}
-        glyph="diamond"
-        tone="sand"
+        glyph="sparkle"
+        tone="green"
         seed={4}
-        lead={
-          <p>
-            Our group is based at {site.university} in Kampala. It is where we hold our
-            workshops, study sessions and watch parties.
-          </p>
-        }
+        lead={<p>Our home campus on Ggaba Road in Kampala, where the AWS Student Builder Group meets, learns and builds.</p>}
       >
-        <RouteButton href="/events" variant="solid">
-          Events on campus
+        <RouteButton href="/community" variant="solid">
+          Explore AWS SBG Cavendish
         </RouteButton>
+        <RouteButton href="/events">Events on Campus</RouteButton>
       </PageHero>
 
-      <section aria-labelledby="find-title" className="py-16 md:py-24">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <SectionHeading id="find-title" title="Find us" glyph="ring" tone="orange" />
-            <address className="border border-line bg-panel p-7 not-italic">
-              <MapPin aria-hidden="true" size={24} className="text-accent-ink" />
-              <p className="mt-4 text-xl font-semibold">{site.university}</p>
-              <p className="mt-1 text-muted">Plot 1469 Ggaba Road</p>
-              <p className="text-muted">Kampala, Uganda</p>
-            </address>
-          </div>
+      <TileStrip label="Cavendish University Uganda • Kampala" seed={8} />
 
-          {/* A drawn "map card", not a real map: no external map link has been supplied. */}
-          <div
-            aria-hidden="true"
-            className="relative min-h-72 overflow-hidden border border-line bg-header [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:32px_32px]"
-          >
-            <span className="absolute left-0 right-0 top-[58%] h-3 -rotate-6 bg-white/15" />
-            <span className="absolute left-[38%] top-[56%] -translate-x-1/2 -translate-y-full">
-              <span className="block bg-accent px-3 py-1.5 font-mono text-xs font-bold text-accent-contrast">
-                SBG · Cavendish
-              </span>
-              <span className="mx-auto block h-4 w-0.5 bg-accent" />
-            </span>
-            <span className="absolute bottom-4 right-4 font-mono text-[11px] text-white/60">
-              Ggaba Road · Kampala
-            </span>
-          </div>
-        </Container>
-      </section>
-
-      <TileStrip label="Cavendish University Uganda • Kampala" seed={6} />
-
-      <section aria-labelledby="venues-title" className="py-16 md:py-24">
+      <section className="py-16 md:py-20">
         <Container>
-          <SectionHeading
-            id="venues-title"
-            title="Where we have met"
-            lead="Venues used for our events so far."
-            glyph="bars"
-            tone="violet"
-          />
-          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
-            {venues.map((v) => (
-              <li key={v} className="flex items-center gap-3 bg-panel p-5">
-                <MapPin aria-hidden="true" size={18} className="shrink-0 text-accent-ink" />
-                {v}
-              </li>
+          <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
+            {facts.map((f) => (
+              <div key={f.k} className="flex flex-col bg-panel p-5">
+                <dt className="order-1 font-mono text-[11px] text-muted">{f.k}</dt>
+                <dd className={`order-2 mt-2 font-mono text-2xl font-bold ${f.c}`}>{f.v}</dd>
+                <dd className="order-3 mt-1 text-xs text-muted">{f.s}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <Panel className="p-7 md:p-9">
+              <p className="flex items-center gap-2 text-xs text-green-ink">
+                <MapPin aria-hidden="true" size={13} /> Campus &amp; Location
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold">Our Campus in Kampala</h2>
+              <address className="mt-4 text-sm not-italic leading-relaxed text-soft">
+                {site.university}
+                <br />
+                Plot 1469 Ggaba Road
+                <br />
+                Kampala, Uganda
+              </address>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                The chapter&apos;s workshops, study sessions and watch parties take place on campus.
+              </p>
+            </Panel>
+            <Panel className="p-7 md:p-9">
+              <p className="flex items-center gap-2 text-xs text-blue-ink">
+                <CalendarDays aria-hidden="true" size={13} /> Chapter Venues
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold">Where We Have Met</h2>
+              <ul className="mt-5 space-y-3">
+                {venues.map((v) => (
+                  <li key={v} className="flex items-center gap-2.5 border border-line bg-bg p-3 text-[13px] text-soft">
+                    <MapPin aria-hidden="true" size={14} className="shrink-0 text-purple" />
+                    {v}
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          </div>
+
+          <Panel className="mt-6 p-7">
+            <Users aria-hidden="true" size={17} className="text-pink" />
+            <h2 className="mt-4 text-[15px] font-semibold">Community Relationship</h2>
+            <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-muted">
+              AWS SBG Cavendish is a student-led technical community based at {site.university}, run
+              by students for students.
+            </p>
+          </Panel>
         </Container>
       </section>
 
-      <JoinBanner />
+      <TileStrip label="Cavendish • Kampala • Student Innovation" seed={9} />
     </>
   );
 }
