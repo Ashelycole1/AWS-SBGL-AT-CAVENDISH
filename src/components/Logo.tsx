@@ -1,19 +1,21 @@
 import Link from "next/link";
-import { PixelMark } from "./PixelMark";
+import { AwsMark, PixelMark } from "./PixelMark";
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+/** aws mark + pixel mark + two-line mono name (as on the reference header and footer). */
+export function Logo({ compact = false, footer = false }: { compact?: boolean; footer?: boolean }) {
   return (
     <Link
       href="/"
-      className="flex h-16 items-center gap-3 pr-5 text-header-ink"
+      className="flex h-16 items-center gap-3 text-ink"
       aria-label="AWS Student Builder Group, Cavendish University: home"
     >
-      <PixelMark size={30} />
+      <AwsMark />
+      <PixelMark size={32} />
       <span className={`leading-tight ${compact ? "hidden sm:block" : ""}`}>
-        <span className="block font-mono text-[13px] font-bold tracking-tight">
-          Student Builder Group
+        <span className="block font-mono text-[13px] font-bold">Student Builder Group</span>
+        <span className="block font-mono text-[12px] text-green-ink">
+          Cavendish University{footer ? " • 2026" : ""}
         </span>
-        <span className="block font-mono text-[11px] text-accent">Cavendish University</span>
       </span>
     </Link>
   );
