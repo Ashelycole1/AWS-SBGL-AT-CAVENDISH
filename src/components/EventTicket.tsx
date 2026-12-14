@@ -34,7 +34,7 @@ export function EventTicket({ event, today }: { event: ChapterEvent | undefined;
   return (
     <article
       aria-labelledby={`ticket-${event.slug}`}
-      className="relative grid overflow-hidden text-ink drop-shadow-[0_18px_40px_rgba(33,22,74,0.18)] md:grid-cols-[1fr_auto]"
+      className="relative grid overflow-hidden text-ink drop-shadow-[0_18px_40px_rgba(33,22,74,0.18)] md:grid-cols-[1fr_auto_auto]"
     >
       {/* Body */}
       <div className="relative bg-panel p-6 sm:p-8">
