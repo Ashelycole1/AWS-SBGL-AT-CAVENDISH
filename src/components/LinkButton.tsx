@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { links, type LinkKey } from "@/data/links";
 
-type Variant = "solid" | "outline" | "ghost";
+type Variant = "solid" | "outline";
 
 const base =
-  "group inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold transition-colors";
+  "group inline-flex min-h-[42px] items-center justify-center gap-2 px-5 py-2 text-sm font-semibold transition-colors";
 
 const variants: Record<Variant, string> = {
-  solid: "bg-accent text-accent-contrast hover:bg-[#ffad33]",
-  outline: "border border-line bg-panel text-ink hover:border-ink",
-  ghost: "text-accent-ink underline-offset-4 hover:underline",
+  solid: "bg-green text-black hover:bg-[#82ee5b]",
+  outline: "border border-line bg-bg text-ink hover:border-ink",
 };
 
 const nudge = "transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none";
@@ -21,24 +20,28 @@ export function RouteButton({
   href,
   children,
   variant = "outline",
+  icon,
   className = "",
 }: {
   href: string;
   children: ReactNode;
   variant?: Variant;
+  /** Optional leading icon (e.g. the `>_` terminal glyph). */
+  icon?: ReactNode;
   className?: string;
 }) {
   return (
     <Link href={href} className={`${base} ${variants[variant]} ${className}`}>
+      {icon}
       {children}
-      <ArrowRight aria-hidden="true" size={16} className={nudge} />
+      {icon ? null : <ArrowRight aria-hidden="true" size={16} className={nudge} />}
     </Link>
   );
 }
 
 /**
- * An outbound link from links.ts. When the address has not been supplied yet,
- * it renders as a disabled control that says "Coming soon" — never a guess.
+ * An outbound link from links.ts. When the address has not been supplied yet it
+ * keeps the same look but is disabled and carries a "Soon" tag: never a guess.
  */
 export function ExternalButton({
   link,
@@ -60,25 +63,25 @@ export function ExternalButton({
         role="link"
         aria-disabled="true"
         title={`${text}: link coming soon`}
-        className={`${base} cursor-not-allowed border border-dashed border-line bg-transparent text-muted ${className}`}
+        className={`${base} ${variants[variant]} cursor-not-allowed opacity-60 hover:bg-none ${className}`}
       >
         {text}
-        <span className="inline-flex items-center gap-1 bg-panel-2 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">
-          <Clock aria-hidden="true" size={11} /> Coming soon
+        <span
+          className={`px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${
+            variant === "solid" ? "bg-black/15" : "bg-panel-2 text-muted"
+          }`}
+        >
+          Soon
         </span>
+        <span className="sr-only">(link coming soon)</span>
       </span>
     );
   }
 
   return (
-    <a
-      href={entry.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${base} ${variants[variant]} ${className}`}
-    >
+    <a href={entry.href} target="_blank" rel="noopener noreferrer" className={`${base} ${variants[variant]} ${className}`}>
       {text}
-      <ArrowUpRight aria-hidden="true" size={16} className={nudge} />
+      <ExternalLink aria-hidden="true" size={14} />
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
