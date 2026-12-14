@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { themeScript } from "@/components/ThemeToggle";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+// Self-hosted (OFL-1.1, see src/fonts) so builds never depend on reaching Google Fonts.
+const bricolage = localFont({
   variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz"],
   display: "swap",
+  src: "../fonts/bricolage-grotesque-latin-wght-normal.woff2",
+  weight: "200 800",
 });
 
 export const metadata: Metadata = {
