@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Hammer, Megaphone, Sprout, Users } from "lucide-react";
-import { JoinBanner } from "@/components/JoinBanner";
+import { Compass, Hammer, Layers, Users } from "lucide-react";
 import { ExternalButton, RouteButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
-import { Container, SectionHeading } from "@/components/SectionHeading";
+import { Container, Panel } from "@/components/SectionHeading";
 import { TileStrip } from "@/components/TileStrip";
 
 export const metadata: Metadata = {
@@ -11,26 +10,30 @@ export const metadata: Metadata = {
   description: "What an AWS Student Builder Group is, and how the programme works.",
 };
 
-const pillars = [
+const features = [
   {
     Icon: Users,
-    title: "Student-led",
-    text: "Each group is run by students at its own university, who plan the sessions and look after the community.",
+    c: "text-purple",
+    title: "Student-Led Structure",
+    text: "Each group is organised by student leaders on campus, who plan the sessions and look after the community.",
+  },
+  {
+    Icon: Compass,
+    c: "text-orange",
+    title: "What Leaders Do",
+    text: "Leaders run workshops and study sessions, help members find a learning path, and connect with other communities.",
   },
   {
     Icon: Hammer,
-    title: "Learning by building",
-    text: "The focus is on doing: hands-on sessions where members try AWS services for themselves.",
+    c: "text-green-ink",
+    title: "Hands-On Building",
+    text: "Sessions focus on doing: members try AWS services for themselves and build real things.",
   },
   {
-    Icon: Sprout,
-    title: "A path to skills",
-    text: "Members use AWS learning resources, such as AWS Skill Builder, to build skills and work towards certification.",
-  },
-  {
-    Icon: Megaphone,
-    title: "Part of a wider community",
-    text: "Groups share what they build and learn with other builders, for example through AWS Builder Center, and team up with other local communities.",
+    Icon: Layers,
+    c: "text-blue-ink",
+    title: "AWS Ecosystem Support",
+    text: "Members learn with AWS Skill Builder and share with the wider builder community on AWS Builder Center.",
   },
 ];
 
@@ -38,69 +41,71 @@ export default function AboutSbgPage() {
   return (
     <>
       <PageHero
-        kicker="Student programme"
+        kicker="Global Student Program"
         title="AWS Student Builder Groups"
-        glyph="three"
-        tone="violet"
+        glyph="dumbbell"
+        tone="purple"
         seed={2}
-        lead={
-          <p>
-            AWS Student Builder Groups are student-led communities at universities, where students
-            learn cloud computing on AWS by building things together.
-          </p>
-        }
+        lead={<p>Peer-to-peer, student-led campus communities where university students learn cloud computing on AWS, build real systems and lead together.</p>}
       >
         <RouteButton href="/community" variant="solid">
-          Our group at Cavendish
+          Explore AWS SBG Cavendish
         </RouteButton>
-        <ExternalButton link="builderCenter" />
+        <RouteButton href="/about-aws">About AWS</RouteButton>
       </PageHero>
 
-      <section aria-labelledby="how-title" className="py-16 md:py-24">
+      <TileStrip label="About Student Builder Groups • Global Program" seed={3} />
+
+      <section className="py-16 md:py-20">
         <Container>
-          <SectionHeading
-            id="how-title"
-            title="How a group works"
-            lead="Four ideas shape every Student Builder Group, including ours."
-            glyph="bars"
-            tone="orange"
-          />
-          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
-            {pillars.map(({ Icon, title, text }, i) => (
-              <li key={title} className="bg-panel p-7">
-                <div className="flex items-center justify-between">
-                  <Icon aria-hidden="true" size={24} className="text-accent-ink" />
-                  <span className="font-mono text-xs text-muted">0{i + 1}</span>
-                </div>
-                <h3 className="mt-5 text-xl font-semibold">{title}</h3>
-                <p className="mt-2 text-muted">{text}</p>
+          <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+            <Panel className="p-7 md:p-9">
+              <p className="font-mono text-xs text-purple">The Programme</p>
+              <h2 className="mt-3 text-2xl font-semibold leading-tight md:text-3xl">Learning cloud by building, together</h2>
+              <p className="mt-4 text-sm leading-relaxed text-soft">
+                AWS Student Builder Groups are student-led communities at universities. Instead of
+                passive lectures, members learn cloud computing on AWS by building: hands-on
+                workshops, study sessions and projects, with peers who are learning too.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Groups use free AWS learning resources such as AWS Skill Builder to plan a path
+                towards AWS Certification, and share their work with the wider builder community.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ExternalButton link="builderCenter" />
+                <ExternalButton link="skillBuilder" />
+              </div>
+            </Panel>
+            <Panel className="p-7 md:p-9">
+              <p className="font-mono text-xs text-green-ink">At Cavendish</p>
+              <h2 className="mt-3 text-xl font-semibold">Who Can Take Part?</h2>
+              <ul className="mt-5 space-y-3 text-[13px] text-soft">
+                {[
+                  "Students at Cavendish University Uganda who want to learn cloud computing",
+                  "Beginners taking their first steps with AWS",
+                  "Builders preparing for AWS Certification",
+                ].map((t) => (
+                  <li key={t} className="border border-line bg-bg p-3">
+                    • {t}
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          </div>
+
+          <ul className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {features.map(({ Icon, c, title, text }) => (
+              <li key={title} className="bg-panel p-6">
+                <Icon aria-hidden="true" size={17} className={c} />
+                <h3 className="mt-4 text-[15px] font-semibold">{title}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">{text}</p>
               </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <TileStrip label="Student-led • Hands-on • Community" seed={3} />
-
-      <section aria-labelledby="local-title" className="py-16 md:py-24">
-        <Container className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <SectionHeading
-              id="local-title"
-              title="The programme at Cavendish"
-              lead="Our group launched on 25 November 2026 and runs workshops, study sessions and watch parties on campus."
-              glyph="diamond"
-              tone="sand"
-            />
-          </div>
-          <div className="flex flex-wrap gap-3 lg:mb-10">
-            <RouteButton href="/activities">What we do</RouteButton>
-            <RouteButton href="/team">Meet the team</RouteButton>
-          </div>
-        </Container>
-      </section>
-
-      <JoinBanner />
+      <TileStrip label="Student-Led • Peer Mentored • Cloud Native" seed={4} />
     </>
   );
 }
