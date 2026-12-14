@@ -1,14 +1,6 @@
 <div align="center">
 
-<pre>
- ┌───┬───┬───┬───┐
- │ ▓ │ ░ │ ▒ │ ▓ │    AWS STUDENT BUILDER GROUP
- ├───┼───┼───┼───┤    ─────────────────────────
- │ ▒ │ ▓ │ █ │ ░ │    Cavendish University Uganda
- ├───┼───┼───┼───┤    Plot 1469 Ggaba Road · Kampala
- │ ░ │ █ │ ▓ │ ▒ │
- └───┴───┴───┴───┘    $ sbg init --chapter cavendish ▌
-</pre>
+<img src="docs/banner.svg" alt="AWS SBG Cavendish: Student Builder Group at Cavendish University Uganda, Kampala" width="100%"/>
 
 # ☁️ AWS SBG Cavendish: website
 
@@ -230,6 +222,7 @@ src/
 │   └── globals.css         # 🎨 tokens, themes, motion
 ├── components/             # 🧱 UI building blocks (EventTicket, TileStrip, …)
 ├── data/                   # 🗂️ events.ts · team.ts · links.ts · site.ts
+├── app/icon.svg            # 🟧 favicon (pixel mark) + favicon.ico / apple-icon.png
 ├── lib/dates.ts            # 🕒 Kampala "today" (cached hourly) + formatters
 └── fonts/                  # 🔤 self-hosted Bricolage Grotesque (OFL)
 ```
