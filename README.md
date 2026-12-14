@@ -89,20 +89,6 @@ Bricolage Grotesque (variable, weights 200–800) is **self-hosted** from [`src/
 
 ---
 
-## ▲ Deploy to Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAshelycole1%2FAWS-SBGL-AT-CAVENDISH)
-
-1. 🔑 Sign in at [vercel.com](https://vercel.com) with GitHub and choose **Add New → Project**.
-2. 📥 Import **Ashelycole1/AWS-SBGL-AT-CAVENDISH**. Vercel detects **Next.js** by itself.
-3. 🚀 Keep the defaults (`npm install`, `next build`, Node ≥ 20.9) and click **Deploy**. No environment variables are needed.
-4. 🔁 Every push to `main` redeploys. Pull requests get preview URLs.
-
-> [!TIP]
-> `/` and `/events` revalidate every hour on Vercel, so the next-event ticket moves on without a redeploy.
-
----
-
 ## 🗺️ Site map
 
 ```mermaid
