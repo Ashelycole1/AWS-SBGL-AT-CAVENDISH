@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* Dark mode follows [data-theme="dark"] on <html>, set before paint by the
+   inline script in layout.tsx (system preference unless the visitor chose). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Brand tokens (DESIGN.md §6) ─────────────────────────────── */
+:root {
+  --header: #21164a;
+  --header-ink: #ffffff;
+  --header-muted: #c9c3e6;
+  --accent: #ff9900;
+  --accent-contrast: #17122e; /* text on an orange fill: 8.4:1 */
+
+  --bg: #f6f5fb;
+  --panel: #ffffff;
+  --panel-2: #eeebf8;
+  --ink: #17122e;
+  --muted: #5b5476;
+  --line: #dcd8ec;
+  --accent-ink: #9a4f00; /* orange as text on light: 5.5:1 */
+  --violet: #5b47d6;
+
+  /* Glyph-tile palette */
+  --t1: #ff9900;
+  --t2: #21164a;
+  --t3: #8c7cf0;
+  --t4: #ffd59a;
+  --t5: #dcd6fa;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #100c22;
+  --panel: #1a1433;
+  --panel-2: #221a42;
+  --ink: #f1effb;
+  --muted: #b3acd0;
+  --line: #2e2752;
+  --accent-ink: #ff9900; /* 8.9:1 on dark */
+  --violet: #8c7cf0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-header: var(--header);
+  --color-header-ink: var(--header-ink);
+  --color-header-muted: var(--header-muted);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-ink: var(--accent-ink);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-violet: var(--violet);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --color-t4: var(--t4);
+  --color-t5: var(--t5);
+
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+/* ── Base ────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Motion ──────────────────────────────────────────────────── */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes tile-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.86) rotate(-6deg);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 48s linear infinite;
+}
+
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.animate-tile {
+  animation: tile-pop 4.8s ease-in-out infinite;
+}
+
+/* Pause the strip while hovered or focused so it can be read. */
+.marquee-host:hover .animate-marquee,
+.marquee-host:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
