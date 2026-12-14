@@ -75,8 +75,8 @@ export function EventLabs() {
       <ul className="mt-6 space-y-6" aria-live="polite">
         {list.map((e) => (
           <li key={e.slug}>
-            <article aria-labelledby={`lab-${e.slug}`} className="grid gap-8 border border-line bg-panel p-6 md:p-8 lg:grid-cols-[1.35fr_1fr]">
-              <div>
+            <article aria-labelledby={`lab-${e.slug}`} className="grid gap-8 border border-line bg-panel p-6 md:p-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+              <div className="min-w-0">
                 <div className="flex flex-wrap gap-2 font-mono text-[11px]">
                   <span className="flex items-center gap-1.5 bg-white px-2 py-1 font-bold text-black">
                     <span className={`h-2 w-2 ${kindColour[e.kind]}`} aria-hidden="true" />
@@ -117,7 +117,7 @@ export function EventLabs() {
                 ) : null}
               </div>
 
-              <div className="self-start border border-line bg-black">
+              <div className="min-w-0 self-start border border-line bg-black">
                 <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
                   <span aria-hidden="true" className="flex gap-1">
                     <span className="h-2 w-2 bg-orange" />
