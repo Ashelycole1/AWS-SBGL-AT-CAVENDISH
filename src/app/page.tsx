@@ -1,11 +1,22 @@
-import { BookOpen, CalendarDays, Presentation, Tv, Users, Library } from "lucide-react";
-import { Tile, TileGrid, TopicCard } from "@/components/Cards";
+import {
+  BookOpen,
+  Boxes,
+  BrainCircuit,
+  Database,
+  Globe,
+  HardDrive,
+  Lock,
+  Sparkles,
+  Tv,
+  Users,
+  Zap,
+} from "lucide-react";
+import { NavTile, Tile, TileGrid, TopicCard } from "@/components/Cards";
 import { EventRow } from "@/components/EventCard";
-import { EventTicket } from "@/components/EventTicket";
-import { Glyph, glyphNames, toneNames } from "@/components/Glyph";
+import { Glyph, pick } from "@/components/Glyph";
 import { JoinBanner } from "@/components/JoinBanner";
 import { ExternalButton, RouteButton } from "@/components/LinkButton";
-import { PixelMark } from "@/components/PixelMark";
+import { AwsMark, PixelMark } from "@/components/PixelMark";
 import { Container, SectionHeading } from "@/components/SectionHeading";
 import { Terminal } from "@/components/Terminal";
 import { TileStrip } from "@/components/TileStrip";
@@ -14,6 +25,28 @@ import { site } from "@/data/site";
 import { team } from "@/data/team";
 import { getKampalaToday } from "@/lib/dates";
 
+const tech = [
+  { Icon: Boxes, title: "Compute & Containers", sub: "EC2, ECS, Fargate, EKS" },
+  { Icon: HardDrive, title: "Storage & Data Lakes", sub: "Amazon S3, EBS, Glacier" },
+  { Icon: Globe, title: "Networking & Edge", sub: "VPC, Route 53, CloudFront" },
+  { Icon: Database, title: "Databases", sub: "RDS, Aurora, DynamoDB" },
+  { Icon: Lock, title: "Security & IAM", sub: "IAM, KMS, GuardDuty" },
+  { Icon: Zap, title: "Serverless", sub: "Lambda, API Gateway, EventBridge" },
+  { Icon: BrainCircuit, title: "AI / ML", sub: "SageMaker AI, Rekognition" },
+  { Icon: Sparkles, title: "Generative AI", sub: "Amazon Bedrock, Amazon Q" },
+];
+
+const sections = [
+  { href: "/about-aws", title: "About AWS", blurb: "Cloud fundamentals & service areas" },
+  { href: "/about-sbg", title: "Student Builder Groups", blurb: "The global student programme" },
+  { href: "/community", title: "AWS SBG Cavendish", blurb: "Chapter mission & roles" },
+  { href: "/cavendish", title: "Cavendish University", blurb: "Our campus on Ggaba Road" },
+  { href: "/activities", title: "Activities", blurb: "Workshops, study sessions & watch parties" },
+  { href: "/events", title: "Events", blurb: "Upcoming & past events" },
+  { href: "/team", title: "Our Team", blurb: `${team.length} core members` },
+  { href: "/resources", title: "Learning Resources", blurb: "Skill Builder, Builder Center & articles" },
+];
+
 export default async function HomePage() {
   const today = await getKampalaToday();
   const { upcoming, past } = splitEvents(today);
@@ -21,86 +54,80 @@ export default async function HomePage() {
   const launch = events.find((e) => e.kind === "Launch");
 
   const stats = [
-    { value: String(team.length), label: "Core team", tone: "text-accent-ink" },
-    { value: launch?.attendance?.split(" ")[0] ?? "—", label: "At our launch", tone: "text-violet" },
-    { value: String(events.length), label: "Events so far", tone: "text-accent-ink" },
-    { value: String(partners.size), label: "Partner groups", tone: "text-violet" },
+    { value: String(team.length), label: "Core Team", tone: "text-ink" },
+    { value: launch?.attendance?.split(" ")[0] ?? "—", label: "At Our Launch", tone: "text-green-ink" },
+    { value: String(events.length), label: "Chapter Events", tone: "text-blue-ink" },
+    { value: String(partners.size), label: "Partner Groups", tone: "text-orange" },
   ];
+
+  const recent = [...upcoming.slice(0, 1), ...past].slice(0, 3);
 
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div
-          aria-hidden="true"
-          className="absolute inset-y-0 left-0 hidden w-20 flex-col items-center justify-between border-r border-line py-10 xl:flex"
-        >
-          <span className="rotate-180 font-mono text-[11px] tracking-[0.3em] text-muted [writing-mode:vertical-rl]">
-            CAVENDISH // KAMPALA
+      <section className="relative">
+        <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[60px] flex-col items-center justify-between border-r border-line py-8 xl:flex">
+          <span className="rotate-180 font-mono text-[10px] tracking-[0.2em] text-muted [writing-mode:vertical-rl]">
+            CAVENDISH // AF-SOUTH-1
           </span>
-          <span className="flex flex-col gap-1.5">
-            {toneNames.map((t) => (
-              <Glyph key={t} name="dot" tone={t} size={10} className="[&>svg]:hidden" />
+          <span className="flex flex-col gap-2">
+            {["bg-orange", "bg-green", "bg-blue", "bg-purple", "bg-pink"].map((c) => (
+              <span key={c} className={`h-2 w-2 ${c}`} />
             ))}
           </span>
-          <span className="rotate-180 font-mono text-[11px] tracking-[0.3em] text-muted [writing-mode:vertical-rl]">
-            2026
-          </span>
+          <span className="rotate-180 font-mono text-[10px] tracking-[0.2em] text-muted [writing-mode:vertical-rl]">2026</span>
         </div>
 
-        <Container className="grid gap-12 py-12 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center xl:pl-28">
+        <Container className="grid gap-12 pb-16 pt-12 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pt-16 xl:pl-[120px]">
           <div className="animate-rise">
-            <p className="inline-flex flex-wrap items-stretch border border-line font-mono text-xs sm:text-sm">
-              <span className="grid place-items-center bg-header px-2.5 py-2">
-                <PixelMark size={22} />
+            <p className="inline-flex flex-wrap items-stretch font-mono text-[13px] sm:text-sm">
+              <span className="grid place-items-center border border-line bg-black px-3 py-2 text-white">
+                <AwsMark />
               </span>
-              <span className="flex items-center bg-panel px-4 py-2">Builder Group</span>
-              <span className="flex items-center bg-accent px-4 py-2 text-accent-contrast">
-                {site.university}
+              <span className="grid place-items-center">
+                <PixelMark size={44} />
               </span>
+              <span className="flex items-center bg-white px-5 py-2 text-black">Builder Group</span>
+              <span className="flex items-center bg-green px-5 py-2 text-black">{site.university}</span>
             </p>
-            <h1 className="mt-7 text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4.2rem]">
-              Build on the cloud, together, at Cavendish
+            <h1 className="mt-7 text-[2.3rem] font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
+              Build cloud systems together at Cavendish
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted">
-              The AWS Student Builder Group at {site.university} in Kampala. We learn cloud
-              computing on AWS by building with each other: workshops, study sessions and watch
-              parties.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+              The student-led AWS developer chapter at {site.university} in Kampala. Learn cloud
+              computing on AWS through hands-on workshops, study sessions and watch parties.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ExternalButton link="whatsapp" variant="solid" label="Join on WhatsApp" />
-              <ExternalButton link="meetup" label="Follow on Meetup" />
+              <ExternalButton link="whatsapp" variant="solid" label="Join AWS SBG" />
+              <RouteButton href="/about-aws" icon={<span aria-hidden="true" className="font-mono text-green-ink">&gt;_</span>}>
+                Explore AWS &amp; Cloud
+              </RouteButton>
+              <ExternalButton link="meetup" label="Meetup" />
             </div>
 
-            <dl className="mt-10 grid grid-cols-2 border border-line bg-panel sm:grid-cols-4">
+            <dl className="mt-9 grid grid-cols-2 border border-line bg-panel sm:grid-cols-4">
               {stats.map((s, i) => (
                 <div
                   key={s.label}
-                  className={`flex flex-col-reverse p-4 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} ${
+                  className={`flex flex-col-reverse gap-1.5 p-4 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} ${
                     i === 2 ? "sm:border-l" : ""
                   } border-line`}
                 >
-                  <dt className="mt-1 font-mono text-[11px] text-muted">{s.label}</dt>
+                  <dt className="font-mono text-[11px] text-muted">{s.label}</dt>
                   <dd className={`font-mono text-2xl font-bold ${s.tone}`}>{s.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="relative">
+          <div>
             <Terminal />
-            <div aria-hidden="true" className="mt-6 hidden grid-cols-5 justify-end sm:grid lg:ml-auto lg:w-fit">
-              {Array.from({ length: 10 }, (_, i) =>
-                i % 3 === 1 ? (
+            <div aria-hidden="true" className="ml-auto mt-6 hidden w-fit grid-cols-5 border border-line sm:grid">
+              {Array.from({ length: 20 }, (_, i) =>
+                [1, 3, 7, 10, 13, 16, 18].includes(i) ? (
                   <span key={i} className="h-14 w-14" />
                 ) : (
-                  <Glyph
-                    key={i}
-                    size={56}
-                    name={glyphNames[(i * 5) % glyphNames.length]}
-                    tone={toneNames[i % toneNames.length]}
-                    className="animate-tile"
-                  />
+                  <Glyph key={i} size={56} {...pick(i, 1)} />
                 ),
               )}
             </div>
@@ -108,120 +135,133 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ── Next event (signature ticket) ───────────────── */}
-      <section aria-labelledby="next-title" className="py-16 md:py-24">
+      <TileStrip label="Student Builder Group • Cavendish University" seed={0} />
+
+      {/* ── Ecosystem ───────────────────────────────────── */}
+      <section aria-labelledby="eco-title" className="py-16 md:py-20">
         <Container>
           <SectionHeading
-            id="next-title"
-            title="Your next session"
-            lead="Save the date. Everything we run is listed on the events page."
-            glyph="plus"
-            tone="orange"
-            action={<RouteButton href="/events">All events</RouteButton>}
+            id="eco-title"
+            title="Explore the complete ecosystem"
+            lead="Understand the technology, global student programme, campus chapter and university behind cloud building at Cavendish. Each topic has its own page."
+            pixel
+            seed={1}
           />
-          <EventTicket event={upcoming[0]} today={today} />
+          <div className="grid gap-px border border-line bg-line md:grid-cols-2">
+            <TopicCard
+              kicker="Cloud Platform"
+              title="Amazon Web Services (AWS)"
+              glyph="bowtie"
+              tone="orange"
+              points={["On-demand compute, storage and databases", "Networking, security and identity", "AI, machine learning and generative AI"]}
+              action={<RouteButton href="/about-aws">Explore AWS</RouteButton>}
+            >
+              Amazon Web Services is Amazon&apos;s cloud platform: computing power, storage, databases
+              and much more, used over the internet and paid for as you go.
+            </TopicCard>
+            <TopicCard
+              kicker="Global Student Program"
+              title="AWS Student Builder Groups"
+              glyph="dumbbell"
+              tone="purple"
+              points={["Student-led campus communities", "Hands-on building, not just lectures", "Learning paths towards AWS Certification"]}
+              action={<RouteButton href="/about-sbg">Discover Student Builder Groups</RouteButton>}
+            >
+              Student Builder Groups are student-led communities at universities where students
+              learn cloud computing on AWS by building together.
+            </TopicCard>
+            <TopicCard
+              kicker="Our Campus Chapter"
+              title="AWS SBG — Cavendish"
+              glyph="four"
+              tone="blue"
+              points={["Officially launched on 25 November 2026", `A core team of ${team.length}`, "Workshops, study sessions and watch parties"]}
+              action={<RouteButton href="/community">Explore AWS SBG Cavendish</RouteButton>}
+            >
+              Our student-led chapter at {site.university}, led by Group Lead Niwasiima Ashelycole
+              and a core team of builders.
+            </TopicCard>
+            <TopicCard
+              kicker="Host University"
+              title={site.university}
+              glyph="sparkle"
+              tone="green"
+              points={["Plot 1469 Ggaba Road, Kampala", "Home of our workshops and events", "Room 112, Block B hosted our launch"]}
+              action={<RouteButton href="/cavendish">Discover Cavendish</RouteButton>}
+            >
+              Our home campus in Kampala, Uganda, where the chapter meets, learns and builds.
+            </TopicCard>
+          </div>
         </Container>
       </section>
 
-      <TileStrip label="Student Builder Group • Cavendish University Uganda" seed={1} />
+      <TileStrip label="AWS • Student Builder Groups • Cavendish" seed={2} />
 
-      {/* ── Section overview ────────────────────────────── */}
-      <section aria-labelledby="overview-title" className="py-16 md:py-24">
+      {/* ── Technology areas ────────────────────────────── */}
+      <section aria-labelledby="tech-title" className="py-16 md:py-20">
         <Container>
           <SectionHeading
-            id="overview-title"
-            title="Explore the whole picture"
-            lead="The cloud platform, the global student programme, our chapter, and the campus we call home. Each has its own page."
-            glyph="three"
-            tone="violet"
+            id="tech-title"
+            title="Technology areas we explore"
+            glyph="four"
+            tone="blue"
+            cluster={false}
+            action={<RouteButton href="/about-aws">Full AWS Overview</RouteButton>}
           />
-          <div className="grid gap-5 md:grid-cols-2">
-            <TopicCard
-              kicker="Cloud platform"
-              title="Amazon Web Services (AWS)"
-              glyph="cloud"
-              tone="orange"
-              points={["Compute, storage and databases", "Networking and security", "AI and machine learning"]}
-              action={<RouteButton href="/about-aws">About AWS</RouteButton>}
-            >
-              A plain introduction to what AWS is and the main areas of its services.
-            </TopicCard>
-            <TopicCard
-              kicker="Student programme"
-              title="AWS Student Builder Groups"
-              glyph="three"
-              tone="violet"
-              points={["Student-led communities", "Learning by building", "Built around hands-on AWS skills"]}
-              action={<RouteButton href="/about-sbg">About the programme</RouteButton>}
-            >
-              What a Student Builder Group is, and how the programme works.
-            </TopicCard>
-            <TopicCard
-              kicker="Our chapter"
-              title="AWS SBG Cavendish"
-              glyph="bars"
-              tone="indigo"
-              points={[`A core team of ${team.length}`, "Launched on 25 November 2026", "Workshops, study sessions, watch parties"]}
-              action={<RouteButton href="/community">Our chapter</RouteButton>}
-            >
-              Our mission, how we are organised, and the roles that keep the group running.
-            </TopicCard>
-            <TopicCard
-              kicker="Home campus"
-              title="Cavendish University Uganda"
-              glyph="diamond"
-              tone="sand"
-              points={[site.address]}
-              action={<RouteButton href="/cavendish">About Cavendish</RouteButton>}
-            >
-              Where we meet: the Cavendish University Uganda campus in Kampala.
-            </TopicCard>
-          </div>
-
-          <h3 className="mb-5 mt-14 font-mono text-sm text-muted">Jump to a page</h3>
           <TileGrid>
-            <Tile href="/activities" icon={<Presentation size={20} aria-hidden="true" />} title="Activities" sub="Workshops · study · watch parties" />
-            <Tile href="/events" icon={<CalendarDays size={20} aria-hidden="true" />} title="Events" sub="Upcoming and past" />
-            <Tile href="/team" icon={<Users size={20} aria-hidden="true" />} title="Team" sub={`${team.length} core members`} />
-            <Tile href="/resources" icon={<Library size={20} aria-hidden="true" />} title="Resources" sub="Learning links and articles" />
+            {tech.map(({ Icon, title, sub }) => (
+              <Tile key={title} href="/about-aws" icon={<Icon aria-hidden="true" size={16} />} title={title} sub={sub} />
+            ))}
           </TileGrid>
         </Container>
       </section>
 
-      <TileStrip label="Workshops • Study sessions • Watch parties" seed={4} />
+      <TileStrip label="Compute • Storage • Serverless • Generative AI" seed={3} />
 
-      {/* ── What we do + recent events ──────────────────── */}
-      <section aria-labelledby="recent-title" className="py-16 md:py-24">
+      {/* ── What we do + Recent events ──────────────────── */}
+      <section aria-labelledby="recent-title" className="py-16 md:py-20">
         <Container className="grid gap-14 lg:grid-cols-2">
           <div>
-            <SectionHeading title="What we do" glyph="quarter" tone="violet" />
+            <SectionHeading title="What we do as a community" glyph="arc" tone="pink" small cluster={false} />
             <TileGrid cols="sm:grid-cols-2">
-              <Tile icon={<Presentation size={20} aria-hidden="true" />} title="Workshops" sub="Hands-on sessions on campus" />
-              <Tile icon={<BookOpen size={20} aria-hidden="true" />} title="Study sessions" sub="Learning paths and certification" />
-              <Tile icon={<Tv size={20} aria-hidden="true" />} title="Watch parties" sub="Big AWS moments, together" />
-              <Tile icon={<Users size={20} aria-hidden="true" />} title="Community" sub="Building with partner groups" />
+              <Tile icon={<span className="font-mono text-sm">&gt;_</span>} title="Hands-On Workshops" sub="Learn AWS by building on campus" />
+              <Tile icon={<BookOpen aria-hidden="true" size={16} />} title="Study Sessions" sub="Skill Builder & certification paths" />
+              <Tile icon={<Tv aria-hidden="true" size={16} />} title="Watch Parties" sub="Big AWS moments, watched together" />
+              <Tile icon={<Users aria-hidden="true" size={16} />} title="Partner Communities" sub="Building with local AWS groups" />
             </TileGrid>
             <RouteButton href="/activities" className="mt-6">
-              Explore activities
+              Explore Activities
             </RouteButton>
           </div>
           <div>
-            <SectionHeading id="recent-title" title="Recent events" glyph="ring" tone="orange" />
-            {past.length ? (
-              <ul className="border border-line bg-panel">
-                {past.slice(0, 3).map((e) => (
-                  <EventRow key={e.slug} event={e} />
-                ))}
-              </ul>
-            ) : (
-              <p className="border border-line bg-panel p-5 text-muted">No past events yet.</p>
-            )}
+            <SectionHeading id="recent-title" title="Chapter events" glyph="three" tone="orange" small cluster={false} />
+            <ul className="border border-line bg-panel">
+              {recent.map((e) => (
+                <EventRow key={e.slug} event={e} upcoming={e.date >= today} />
+              ))}
+            </ul>
             <RouteButton href="/events" className="mt-6">
-              View all events
+              View Full Events Archive
             </RouteButton>
           </div>
         </Container>
       </section>
+
+      <TileStrip label="Workshops • Study Sessions • Watch Parties" seed={4} />
+
+      {/* ── Navigate every section ──────────────────────── */}
+      <section aria-labelledby="nav-title" className="py-16 md:py-20">
+        <Container>
+          <SectionHeading id="nav-title" title="Navigate every section" glyph="dot" tone="green" seed={5} />
+          <TileGrid>
+            {sections.map((s, i) => (
+              <NavTile key={s.href} href={s.href} title={s.title} blurb={s.blurb} glyph={pick(i, 2).name} tone={pick(i, 2).tone} />
+            ))}
+          </TileGrid>
+        </Container>
+      </section>
+
+      <TileStrip label="Explore all 8 pages • AWS SBG Cavendish" seed={5} />
 
       <JoinBanner />
     </>
