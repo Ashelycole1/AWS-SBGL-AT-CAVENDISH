@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { EventCard } from "@/components/EventCard";
 import { EventTicket } from "@/components/EventTicket";
-import { ExternalButton } from "@/components/LinkButton";
+import { ExternalButton, RouteButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
-import { Container, Kicker, SectionHeading } from "@/components/SectionHeading";
+import { Container, Panel } from "@/components/SectionHeading";
 import { TileStrip } from "@/components/TileStrip";
 import { splitEvents } from "@/data/events";
 import { getKampalaToday } from "@/lib/dates";
 
 export const metadata: Metadata = {
-  title: "Events",
+  title: "Events Archive",
   description: "Upcoming and past events of the AWS Student Builder Group at Cavendish University Uganda.",
 };
 
@@ -21,56 +21,65 @@ export default async function EventsPage() {
   return (
     <>
       <PageHero
-        kicker="Events"
-        title="Upcoming and past events"
-        glyph="ring"
+        kicker="Meetup Archive"
+        title="Chapter Events"
+        glyph="three"
         tone="orange"
         seed={6}
-        lead={<p>Everything the group has run since our launch, and what is coming next.</p>}
+        lead={<p>Workshops, watch parties and our official launch, hosted by the AWS Student Builder Group at Cavendish University Uganda.</p>}
       >
-        <ExternalButton link="meetup" variant="solid" label="Follow on Meetup" />
-        <ExternalButton link="whatsapp" label="Join on WhatsApp" />
+        <ExternalButton link="meetup" variant="solid" label="Official AWS Meetup Page" />
+        <RouteButton href="/activities">Explore Activities</RouteButton>
       </PageHero>
 
-      <section aria-labelledby="upcoming-title" className="py-16 md:py-24">
+      <TileStrip label="Events • re:Invent Watch Party • AWS Meetup" seed={12} />
+
+      <section aria-labelledby="upcoming-title" className="py-16 md:py-20">
         <Container>
-          <SectionHeading
-            id="upcoming-title"
-            title="Upcoming"
-            glyph="plus"
-            tone="orange"
-            lead={upcoming.length ? undefined : "Nothing scheduled yet. New sessions are announced on Meetup and WhatsApp."}
-          />
-          <EventTicket event={next} today={today} />
+          <Panel className="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div>
+              <p className="font-mono text-xs text-green-ink">Upcoming Events</p>
+              <h2 id="upcoming-title" className="mt-2 text-xl font-semibold md:text-2xl">
+                Follow our AWS Meetup chapter for upcoming sessions
+              </h2>
+              <p className="mt-1 text-[13px] text-muted">New workshops, study sessions and watch parties are announced on Meetup and WhatsApp.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ExternalButton link="meetup" variant="solid" label="Check Meetup" />
+              <ExternalButton link="whatsapp" label="Join WhatsApp Hub" />
+            </div>
+          </Panel>
+
+          {next ? (
+            <div className="mt-6">
+              <EventTicket event={next} today={today} />
+            </div>
+          ) : null}
           {later.length ? (
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
               {later.map((e) => (
                 <EventCard key={e.slug} event={e} status="upcoming" />
               ))}
             </div>
           ) : null}
-        </Container>
-      </section>
 
-      <TileStrip label="Events archive • AWS SBG Cavendish" seed={8} />
-
-      <section aria-labelledby="past-title" className="py-16 md:py-24">
-        <Container>
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <SectionHeading id="past-title" title="Past events" glyph="three" tone="violet" />
-            <Kicker className="mb-10 hidden sm:block">{past.length} so far</Kicker>
+          <div className="mt-12 flex items-center justify-between border-b border-line pb-4">
+            <h2 className="font-mono text-xs text-orange">Past Events ({past.length})</h2>
+            <p className="font-mono text-xs text-muted">80+ at our launch</p>
           </div>
           {past.length ? (
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
               {past.map((e) => (
                 <EventCard key={e.slug} event={e} status="past" />
               ))}
             </div>
           ) : (
-            <p className="text-muted">No past events yet.</p>
+            <p className="mt-6 text-muted">No past events yet.</p>
           )}
         </Container>
       </section>
+
+      <TileStrip label="Events Archive • AWS SBG Cavendish" seed={13} />
     </>
   );
 }
