@@ -1,48 +1,60 @@
 /**
- * Terminal-style art panel (the reference's ASCII panel, redrawn with our own
- * content: a cloud over a skyline, and real facts from DESIGN.md as output).
+ * Terminal-style ASCII art panel, as on the reference hero, with our own art:
+ * a cloud over Kampala's hills. '#' is drawn bright, ':' '.' and quotes in blue.
  */
-const art = String.raw`
-              .--~~~~--.
-         .--~~          ~~--.
-       .~     ~ aws ~        ~.
-      (    cloud for builders   )
-       '~-.__          __.-~'
-             ~~~----~~~
-      |   |    _|_    |   |  |
-   __ | _ |__ |   | __| _ |__|___
-  |  ||| ||  ||   ||  ||| ||  |  |
-`;
+const art = [
+  "                    .:####:.",
+  "                 .:##########:.      .:###:.",
+  "               :################:..:#######:",
+  "              :##########################::.",
+  "               ':######################:::'",
+  "                  '':::::::::::::::::''",
+  "",
+  "         .:##:.                     .:###:.",
+  "      .:#######:.      .:###:.   .:########:.",
+  "   .:#############:..:#######::############:::.",
+  " :###############################:::::::::::::::.",
+  ":###########################:::::::::::::::::::::.",
+];
+
+function Line({ text }: { text: string }) {
+  // Split into runs of bright ('#') and dim (everything else) characters.
+  const runs = text.match(/#+|[^#]+/g) ?? [""];
+  return (
+    <span className="block whitespace-pre">
+      {runs.map((r, i) =>
+        r.startsWith("#") ? (
+          <span key={i} className="text-[#e5e5e5]">
+            {r}
+          </span>
+        ) : (
+          <span key={i} className="text-[#5aa9ff]">
+            {r}
+          </span>
+        ),
+      )}
+      {"​"}
+    </span>
+  );
+}
 
 export function Terminal() {
   return (
     <figure
-      aria-label="Terminal art: the group initialising at Cavendish University, Kampala"
-      className="overflow-hidden border border-white/15 bg-[#0c0920] text-[#f1effb] shadow-2xl"
+      aria-label="ASCII art of a cloud over the hills of Kampala"
+      className="border border-line bg-[#050505] p-6 text-white"
     >
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-[11px] text-white/50">sbg@cavendish: ~</span>
-      </div>
-      <pre aria-hidden="true" className="overflow-x-auto px-4 pt-3 font-mono text-[10px] leading-tight text-[#ffb84d] sm:text-[11px]">
-        {art}
+      <pre aria-hidden="true" className="overflow-hidden font-mono text-[8px] leading-[1.15] sm:text-[10px]">
+        {art.map((l, i) => (
+          <Line key={i} text={l} />
+        ))}
       </pre>
-      <div aria-hidden="true" className="space-y-1 px-4 pb-4 font-mono text-[11px] sm:text-xs">
-        <p>
-          <span className="text-[#8c7cf0]">$</span> sbg init --chapter cavendish
-        </p>
-        <p className="text-white/60">✓ launched 25 Nov 2026 · 80+ attendees</p>
-        <p className="text-white/60">✓ campus: Plot 1469 Ggaba Road, Kampala</p>
-        <p>
-          <span className="text-[#8c7cf0]">$</span> sbg next
-          <span className="ml-1 inline-block h-3.5 w-2 translate-y-0.5 animate-blink bg-[#ff9900]" />
-        </p>
-      </div>
-      <figcaption className="flex justify-between border-t border-white/10 px-4 py-2 font-mono text-[11px] text-white/50">
-        <span>Student Builder Group</span>
-        <span className="text-[#ff9900]">Kampala, UG</span>
+      <figcaption className="mt-5 flex items-center justify-between gap-4 border-t border-white/10 pt-4 font-mono text-[11px]">
+        <span className="text-[#a1a1a1]">
+          $ aws sbg init --chapter cavendish
+          <span aria-hidden="true" className="ml-1 inline-block h-3 w-1.5 translate-y-0.5 animate-blink bg-[#6be63e]" />
+        </span>
+        <span className="text-[#6be63e]">af-south-1</span>
       </figcaption>
     </figure>
   );
