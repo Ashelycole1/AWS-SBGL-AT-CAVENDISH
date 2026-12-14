@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowUp, Clock } from "lucide-react";
-import { InstagramIcon, LinkedInIcon, XIcon } from "./BrandIcons";
+import { ArrowUp } from "lucide-react";
 import { links, type LinkKey } from "@/data/links";
 import { nav, site } from "@/data/site";
+import { InstagramIcon, LinkedInIcon, XIcon } from "./BrandIcons";
 import { Logo } from "./Logo";
 
 const socials: { key: LinkKey; Icon: typeof LinkedInIcon }[] = [
@@ -13,21 +13,20 @@ const socials: { key: LinkKey; Icon: typeof LinkedInIcon }[] = [
 
 const columns = [
   { title: "Ecosystem", hrefs: ["/", "/about-aws", "/about-sbg", "/community", "/cavendish"] },
-  { title: "Programmes", hrefs: ["/activities", "/events", "/team", "/resources"] },
+  { title: "Programs & Hub", hrefs: ["/activities", "/events", "/team", "/resources"] },
 ];
 
 const byHref = Object.fromEntries(nav.map((n) => [n.href, n.label]));
 
 export function SiteFooter() {
-  const anySocial = socials.some((s) => links[s.key].href);
-
   return (
-    <footer className="bg-header text-header-ink">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="border-t border-line bg-bg">
+      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-14 sm:px-10 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-sm text-sm text-header-muted">
-            A student-led AWS builder community at {site.university}, {site.address}.
+          <Logo footer />
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-soft">
+            Student-led AWS developer community at {site.university} in Kampala, learning cloud
+            computing on AWS by building together.
           </p>
           <ul className="mt-6 flex gap-2" aria-label="Group social media">
             {socials.map(({ key, Icon }) => {
@@ -39,9 +38,9 @@ export function SiteFooter() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="grid h-11 w-11 place-items-center border border-white/15 transition-colors hover:border-accent hover:text-accent"
+                      className="grid h-[34px] w-[34px] place-items-center border border-line text-soft transition-colors hover:border-green hover:text-green-ink"
                     >
-                      <Icon size={18} />
+                      <Icon size={15} />
                       <span className="sr-only">{label} (opens in a new tab)</span>
                     </a>
                   ) : (
@@ -49,9 +48,9 @@ export function SiteFooter() {
                       role="link"
                       aria-disabled="true"
                       title={`${label}: coming soon`}
-                      className="grid h-11 w-11 cursor-not-allowed place-items-center border border-dashed border-white/15 text-white/45"
+                      className="grid h-[34px] w-[34px] cursor-not-allowed place-items-center border border-line text-muted opacity-60"
                     >
-                      <Icon size={18} />
+                      <Icon size={15} />
                       <span className="sr-only">{label}: coming soon</span>
                     </span>
                   )}
@@ -59,23 +58,15 @@ export function SiteFooter() {
               );
             })}
           </ul>
-          {!anySocial ? (
-            <p className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-header-muted">
-              <Clock aria-hidden="true" size={12} /> Social channels coming soon
-            </p>
-          ) : null}
         </div>
 
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h2 className="font-mono text-sm font-bold">{col.title}</h2>
-            <ul className="mt-4 space-y-1">
+            <h2 className="font-mono text-[13px] font-bold">{col.title}</h2>
+            <ul className="mt-4 space-y-0.5">
               {col.hrefs.map((href) => (
                 <li key={href}>
-                  <Link
-                    href={href}
-                    className="inline-flex min-h-9 items-center text-sm text-header-muted transition-colors hover:text-accent"
-                  >
+                  <Link href={href} className="inline-flex min-h-7 items-center text-sm text-soft transition-colors hover:text-green-ink">
                     {byHref[href]}
                   </Link>
                 </li>
@@ -85,16 +76,14 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 text-xs text-header-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>
-            © 2026 {site.name}, {site.university}. A student-led community.
-          </p>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
+        <div className="flex flex-col gap-4 border-t border-line py-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 AWS Student Builder Group, Cavendish University Uganda. Student-led community.</p>
           <a
             href="#top"
-            className="inline-flex min-h-11 items-center gap-2 self-start border border-white/15 px-4 text-header-ink transition-colors hover:border-accent hover:text-accent sm:self-auto"
+            className="inline-flex min-h-[30px] items-center gap-2 self-start border border-line px-3 text-ink transition-colors hover:border-green hover:text-green-ink sm:self-auto"
           >
-            <ArrowUp aria-hidden="true" size={14} /> Back to top
+            <ArrowUp aria-hidden="true" size={13} /> Back to top
           </a>
         </div>
       </div>
