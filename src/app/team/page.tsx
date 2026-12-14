@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { RoleCards } from "@/components/RoleCards";
 import { Container, SectionHeading } from "@/components/SectionHeading";
 import { TeamDirectory } from "@/components/TeamDirectory";
 import { TileStrip } from "@/components/TileStrip";
@@ -29,6 +32,26 @@ export default function TeamPage() {
       />
 
       <TileStrip label={`Our Team • ${team.length} Builders • Cavendish`} seed={14} />
+
+      <section aria-labelledby="roles-title" className="py-16 md:py-20">
+        <Container>
+          <SectionHeading
+            id="roles-title"
+            title={`${team.length} core roles`}
+            lead="Each part of the chapter is run by a named lead, so every Cavendish student can build, learn and lead."
+            pixel
+            seed={2}
+            action={
+              <Link href="#directory-title" className="inline-flex min-h-11 items-center gap-1.5 text-[13px] text-green-ink hover:underline">
+                View all {team.length} members <ArrowRight aria-hidden="true" size={14} />
+              </Link>
+            }
+          />
+          <RoleCards />
+        </Container>
+      </section>
+
+      <TileStrip label="Chapter Roles • Cavendish" seed={19} />
 
       <section aria-labelledby="directory-title" className="py-16 md:py-20">
         <Container>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CircleCheck } from "lucide-react";
-import { Glyph, pick, toneBorder, toneText } from "@/components/Glyph";
 import { ExternalButton, RouteButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
+import { RoleCards } from "@/components/RoleCards";
 import { Container, Panel, SectionHeading } from "@/components/SectionHeading";
 import { TileStrip } from "@/components/TileStrip";
 import { site } from "@/data/site";
@@ -98,23 +98,7 @@ export default function CommunityPage() {
               </Link>
             }
           />
-          <ul className="grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((m, i) => {
-              const g = pick(i, 1);
-              return (
-                <li key={m.name} className={`border-t-2 bg-panel p-6 ${toneBorder[g.tone]}`}>
-                  <div className="flex items-center justify-between">
-                    <Glyph {...g} size={30} />
-                    <span className={`font-mono text-xs ${toneText[g.tone]}`}>Role {String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold">{m.role}</h3>
-                  <p className={`mt-3 border-l-2 pl-3 font-mono text-xs font-bold ${toneBorder[g.tone].replace("border-t-", "border-l-")}`}>
-                    Lead: {m.name}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
+          <RoleCards />
         </Container>
       </section>
 
