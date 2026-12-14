@@ -1,49 +1,50 @@
 import type { Metadata } from "next";
-import { JoinBanner } from "@/components/JoinBanner";
-import { RouteButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
 import { Container, SectionHeading } from "@/components/SectionHeading";
-import { TeamCard } from "@/components/TeamCard";
+import { TeamDirectory } from "@/components/TeamDirectory";
 import { TileStrip } from "@/components/TileStrip";
 import { team } from "@/data/team";
 
 export const metadata: Metadata = {
-  title: "Team",
+  title: `Our Team (${team.length} Builders)`,
   description: "The core team of the AWS Student Builder Group at Cavendish University Uganda.",
 };
 
 export default function TeamPage() {
+  const lead = team[0];
   return (
     <>
       <PageHero
-        kicker={`${team.length} core members`}
-        title="The core team"
-        glyph="three"
-        tone="violet"
+        kicker={`${team.length} Core Builders`}
+        title="Leadership & Team Directory"
+        glyph="four"
+        tone="green"
         seed={7}
-        lead={<p>The students who run the AWS Student Builder Group at Cavendish University Uganda.</p>}
-      >
-        <RouteButton href="/community" variant="solid">
-          How the group works
-        </RouteButton>
-      </PageHero>
+        lead={
+          <p>
+            Meet our Group Lead {lead.name} and the core team running the AWS Student Builder Group
+            at Cavendish University Uganda.
+          </p>
+        }
+      />
 
-      <TileStrip label={`Core team • ${team.length} builders • Cavendish`} seed={9} />
+      <TileStrip label={`Our Team • ${team.length} Builders • Cavendish`} seed={14} />
 
-      <section aria-labelledby="team-title" className="py-16 md:py-24">
+      <section aria-labelledby="directory-title" className="py-16 md:py-20">
         <Container>
-          <SectionHeading id="team-title" title="Meet the team" glyph="dot" tone="orange" />
-          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((m, i) => (
-              <li key={m.name}>
-                <TeamCard member={m} index={i} />
-              </li>
-            ))}
-          </ul>
+          <SectionHeading
+            id="directory-title"
+            title="Leadership & Team Directory"
+            lead={`Meet the ${team.length} student organisers leading the chapter at Cavendish University.`}
+            glyph="sparkle"
+            tone="green"
+            seed={4}
+          />
+          <TeamDirectory />
         </Container>
       </section>
 
-      <JoinBanner />
+      <TileStrip label="Core Team • Cavendish University" seed={15} />
     </>
   );
 }
