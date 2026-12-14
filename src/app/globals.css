@@ -1,70 +1,66 @@
 @import "tailwindcss";
 
-/* Dark mode follows [data-theme="dark"] on <html>, set before paint by the
-   inline script in layout.tsx (system preference unless the visitor chose). */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Dark is the default look (matching the reference). [data-theme="light"] is
+   set before paint by the inline script in layout.tsx when a visitor picks it. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-/* ── Brand tokens (DESIGN.md §6) ─────────────────────────────── */
+/* ── Tokens ──────────────────────────────────────────────────── */
 :root {
-  --header: #21164a;
-  --header-ink: #ffffff;
-  --header-muted: #c9c3e6;
-  --accent: #ff9900;
-  --accent-contrast: #17122e; /* text on an orange fill: 8.4:1 */
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --panel-2: #141414;
+  --ink: #ffffff;
+  --soft: #d4d4d4;
+  --muted: #a1a1a1;
+  --line: #262626;
+  --header: #000000f2;
 
-  --bg: #f6f5fb;
-  --panel: #ffffff;
-  --panel-2: #eeebf8;
-  --ink: #17122e;
-  --muted: #5b5476;
-  --line: #dcd8ec;
-  --accent-ink: #9a4f00; /* orange as text on light: 5.5:1 */
-  --violet: #5b47d6;
+  /* Accents (as measured on the reference) */
+  --green: #6be63e;
+  --blue: #007bff;
+  --orange: #ff5a00;
+  --purple: #a855f7;
+  --pink: #ff3b8b;
+  /* Accent used as text: green on black is 12:1 */
+  --green-ink: #6be63e;
+  --blue-ink: #3d9bff;
 
-  /* Glyph-tile palette */
-  --t1: #ff9900;
-  --t2: #21164a;
-  --t3: #8c7cf0;
-  --t4: #ffd59a;
-  --t5: #dcd6fa;
-
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  --bg: #100c22;
-  --panel: #1a1433;
-  --panel-2: #221a42;
-  --ink: #f1effb;
-  --muted: #b3acd0;
-  --line: #2e2752;
-  --accent-ink: #ff9900; /* 8.9:1 on dark */
-  --violet: #8c7cf0;
   color-scheme: dark;
 }
 
+[data-theme="light"] {
+  --bg: #fafafa;
+  --panel: #ffffff;
+  --panel-2: #f1f1f1;
+  --ink: #0a0a0a;
+  --soft: #262626;
+  --muted: #525252;
+  --line: #e2e2e2;
+  --header: #fffffff2;
+  --green-ink: #22740a; /* 5.6:1 on white */
+  --blue-ink: #0060c7;
+  color-scheme: light;
+}
+
 @theme inline {
-  --color-header: var(--header);
-  --color-header-ink: var(--header-ink);
-  --color-header-muted: var(--header-muted);
-  --color-accent: var(--accent);
-  --color-accent-contrast: var(--accent-contrast);
-  --color-accent-ink: var(--accent-ink);
   --color-bg: var(--bg);
   --color-panel: var(--panel);
   --color-panel-2: var(--panel-2);
   --color-ink: var(--ink);
+  --color-soft: var(--soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-violet: var(--violet);
-  --color-t1: var(--t1);
-  --color-t2: var(--t2);
-  --color-t3: var(--t3);
-  --color-t4: var(--t4);
-  --color-t5: var(--t5);
+  --color-header: var(--header);
+  --color-green: var(--green);
+  --color-blue: var(--blue);
+  --color-orange: var(--orange);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+  --color-green-ink: var(--green-ink);
+  --color-blue-ink: var(--blue-ink);
 
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-sans: var(--font-sans-flex), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-sans-code), "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 /* ── Base ────────────────────────────────────────────────────── */
@@ -81,13 +77,12 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1,
 h2,
 h3 {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -96,26 +91,20 @@ p {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--green);
+  color: #000;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--green);
   outline-offset: 2px;
 }
 
-/* ── Motion ──────────────────────────────────────────────────── */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
+/* ── Motion (small, and off for reduced motion) ──────────────── */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
 }
 
@@ -125,36 +114,12 @@ p {
   }
 }
 
-@keyframes tile-pop {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(0.86) rotate(-6deg);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 48s linear infinite;
-}
-
 .animate-rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .animate-blink {
   animation: blink 1.1s steps(1) infinite;
-}
-
-.animate-tile {
-  animation: tile-pop 4.8s ease-in-out infinite;
-}
-
-/* Pause the strip while hovered or focused so it can be read. */
-.marquee-host:hover .animate-marquee,
-.marquee-host:focus-within .animate-marquee {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -167,8 +132,5 @@ p {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-  .animate-marquee {
-    animation: none !important;
   }
 }
