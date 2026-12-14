@@ -32,7 +32,7 @@ await writeFile(new URL("../src/app/favicon.ico", import.meta.url), Buffer.conca
 
 // Apple touch icon: full-bleed square (iOS rounds the corners itself).
 const apple = await sharp({
-  create: { width: 180, height: 180, channels: 4, background: "#21164A" },
+  create: { width: 180, height: 180, channels: 4, background: "#000000" },
 })
   .composite([{ input: await png(180) }])
   .png()
