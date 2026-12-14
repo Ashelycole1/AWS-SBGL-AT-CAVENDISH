@@ -100,3 +100,9 @@ One `banner`, `main` and `contentinfo` landmark each. No images without alt text
 - All text, people, numbers and links are our own: Cavendish University Uganda, from DESIGN.md only. No IITJ names, stats, papers, images or links.
 - The `/iit-jodhpur` route becomes `/cavendish`.
 - Links missing from DESIGN.md show as "coming soon" rather than being invented.
+
+## Update: matching the reference's look (14 December 2026)
+
+After the first build, the group asked for the site to mirror the reference much more closely. The build now follows the reference's visual system as measured above: a black canvas, green `#6be63e` primary, blue/orange/purple/pink glyph tiles, Google Sans Flex and Google Sans Code (self-hosted, OFL), square buttons, tile-strip dividers after every hero, the ASCII terminal hero, ecosystem cards, lab-style session cards and a filterable team directory. Dark is the default, as on the reference. The light theme stays available behind the header toggle.
+
+The content rules from DESIGN.md still apply. All text, people, events, numbers and links are Cavendish's own, and links that haven't been supplied show as disabled "Soon" buttons.
