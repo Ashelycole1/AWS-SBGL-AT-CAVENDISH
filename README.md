@@ -16,7 +16,7 @@ Learn cloud on AWS by building, together. 🛠️
 
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 ![Routes](https://img.shields.io/badge/routes-9-FF9900?style=flat-square)
-![Themes](https://img.shields.io/badge/themes-light_%2B_dark-21164A?style=flat-square)
+![Themes](https://img.shields.io/badge/themes-dark_%2B_light-000000?style=flat-square)
 ![A11y](https://img.shields.io/badge/a11y-keyboard_%2B_reduced_motion-8C7CF0?style=flat-square)
 ![Build](https://img.shields.io/badge/next_build-passing-2ea44f?style=flat-square)
 ![Made in](https://img.shields.io/badge/made_in-Kampala_🇺🇬-FF9900?style=flat-square)
@@ -38,11 +38,12 @@ Learn cloud on AWS by building, together. 🛠️
 
 | | Feature | What it means |
 |:--:|---|---|
-| 🎟️ | **Next event as a ticket** | The signature element. A perforated "admission ticket" with a tear-off date stub and a live countdown ("In 7 days"). It moves to the next event by itself once a date passes. |
-| 🌗 | **Light and dark themes** | Follows the visitor's system setting, with a toggle in the header. No flash of the wrong theme on load. |
-| ⌨️ | **Keyboard friendly** | Skip link, visible focus rings, and Escape closes menus. The About dropdown and mobile menu use `aria-expanded`. |
-| 🐢 | **Reduced motion** | The tile marquee, tile "pop" and blinking cursor all stop when `prefers-reduced-motion` is set. |
-| 🔗 | **One links file** | Every outbound link lives in [`src/data/links.ts`](src/data/links.ts). A missing link shows as **🕒 Coming soon**; nothing is guessed. |
+| 🧪 | **Reference look** | Header with full-height green Join block, ASCII terminal hero, tile strips, ecosystem cards, lab-style session cards and a filterable team directory. |
+| 🎟️ | **Next event as a ticket** | The signature element, on the events page. A perforated "admission ticket" with a tear-off date stub and a live countdown ("In 7 days"). It moves to the next event by itself once a date passes. |
+| 🌗 | **Dark first, light on request** | Dark like the reference, with a light theme behind the header toggle. No flash of the wrong theme on load. |
+| ⌨️ | **Keyboard friendly** | Skip link, visible focus rings, and Escape closes menus. The About dropdown, mobile menu and team collapse use `aria-expanded`; filter tabs use `aria-pressed`. |
+| 🐢 | **Reduced motion** | The entrance animation and the blinking terminal cursor stop when `prefers-reduced-motion` is set. |
+| 🔗 | **One links file** | Every outbound link lives in [`src/data/links.ts`](src/data/links.ts). A missing link shows as a disabled button tagged **Soon**; nothing is guessed. |
 | 🗂️ | **Data-driven** | Events, team and links are plain TypeScript data. Updating them needs no layout changes. |
 | ⚡ | **Static and fast** | All nine pages prerender. `/` and `/events` revalidate hourly so "upcoming" and "past" stay correct. |
 
@@ -71,11 +72,11 @@ npm run lint       # 🧹 ESLint
 </details>
 
 <details>
-<summary><b>🔤 Why is the font in the repo?</b></summary>
+<summary><b>🔤 Why are the fonts in the repo?</b></summary>
 
 <br/>
 
-Bricolage Grotesque (variable, weights 200–800) is **self-hosted** from [`src/fonts`](src/fonts) under the SIL Open Font License ([`OFL-BricolageGrotesque.txt`](src/fonts/OFL-BricolageGrotesque.txt)). Builds then never depend on reaching Google Fonts.
+Google Sans Flex and Google Sans Code (variable) are **self-hosted** from [`src/fonts`](src/fonts) under the SIL Open Font License ([`OFL-GoogleSansFlex.txt`](src/fonts/OFL-GoogleSansFlex.txt), [`OFL-GoogleSansCode.txt`](src/fonts/OFL-GoogleSansCode.txt)). Builds then never depend on reaching Google Fonts.
 
 </details>
 
@@ -105,7 +106,7 @@ flowchart LR
     TM -.-> T & C & H
     LK -.-> H & E & R & T
 
-    classDef home fill:#FF9900,stroke:#21164A,color:#17122E,font-weight:bold;
+    classDef home fill:#6BE63E,stroke:#000000,color:#000000,font-weight:bold;
 ```
 
 | Route | Page | What's on it |
@@ -161,7 +162,7 @@ In [`src/data/links.ts`](src/data/links.ts), replace `null` with the real addres
 + meetup: { label: "Meetup group", href: "https://www.meetup.com/<your-group>/" },
 ```
 
-Every button that uses `meetup` turns from **🕒 Coming soon** into a working link.
+Every button that uses `meetup` turns from a disabled **Soon** button into a working link.
 
 | Link | Status |
 |---|:--:|
@@ -193,18 +194,20 @@ Edit [`src/data/team.ts`](src/data/team.ts). Add `links: ["…"]` only for publi
 
 <table>
 <tr>
-<td align="center"><img src="https://img.shields.io/badge/%20-%20-21164A?style=for-the-badge" alt=""/><br/><code>#21164A</code><br/><sub>Header</sub></td>
-<td align="center"><img src="https://img.shields.io/badge/%20-%20-FF9900?style=for-the-badge" alt=""/><br/><code>#FF9900</code><br/><sub>Accent</sub></td>
-<td align="center"><img src="https://img.shields.io/badge/%20-%20-F6F5FB?style=for-the-badge" alt=""/><br/><code>#F6F5FB</code><br/><sub>Light bg</sub></td>
-<td align="center"><img src="https://img.shields.io/badge/%20-%20-100C22?style=for-the-badge" alt=""/><br/><code>#100C22</code><br/><sub>Dark bg</sub></td>
-<td align="center"><img src="https://img.shields.io/badge/%20-%20-17122E?style=for-the-badge" alt=""/><br/><code>#17122E</code><br/><sub>Text</sub></td>
-<td align="center"><img src="https://img.shields.io/badge/%20-%20-F1EFFB?style=for-the-badge" alt=""/><br/><code>#F1EFFB</code><br/><sub>Dark text</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-000000?style=for-the-badge" alt=""/><br/><code>#000000</code><br/><sub>Background</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-6BE63E?style=for-the-badge" alt=""/><br/><code>#6BE63E</code><br/><sub>Green (primary)</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-007BFF?style=for-the-badge" alt=""/><br/><code>#007BFF</code><br/><sub>Blue</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-FF5A00?style=for-the-badge" alt=""/><br/><code>#FF5A00</code><br/><sub>Orange</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-A855F7?style=for-the-badge" alt=""/><br/><code>#A855F7</code><br/><sub>Purple</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-FF3B8B?style=for-the-badge" alt=""/><br/><code>#FF3B8B</code><br/><sub>Pink</sub></td>
+<td align="center"><img src="https://img.shields.io/badge/%20-%20-A1A1A1?style=for-the-badge" alt=""/><br/><code>#A1A1A1</code><br/><sub>Muted text</sub></td>
 </tr>
 </table>
 
-- 🔤 **Type:** Bricolage Grotesque, with a system sans fallback. System monospace for labels, stats and the terminal.
-- ♿ **Contrast:** Orange `#FF9900` is only 2:1 on the light background, so light mode uses `#9A4F00` (5.5:1) for orange *text*. Orange stays a fill colour, with dark text on it (8.4:1).
-- 🧱 **Building blocks:** glyph tiles · pixel mark · tile-strip dividers · topic cards · hairline tile grids · terminal panel · ticket · join banner.
+- 🪞 **Look:** follows the [reference chapter site](https://aws-sbhl-iitj.vercel.app/) closely: black canvas, green primary, five-colour glyph tiles, tile-strip dividers and mono labels. All text, people, events and links are Cavendish's own.
+- 🔤 **Type:** Google Sans Flex for text and Google Sans Code for labels, stats and the terminal, both self-hosted from [`src/fonts`](src/fonts) under the SIL Open Font License.
+- 🌗 **Themes:** dark by default (like the reference). The header toggle switches to a light theme, where green text darkens to `#22740A` (5.6:1 on white) to stay readable.
+- 🧱 **Building blocks:** glyph tiles · pixel mark · tile-strip dividers · topic cards · hairline tile grids · terminal panel · event lab cards · team directory (filters, search, collapse) · next-event ticket · join banner.
 - 📐 **Breakpoints:** a single column on phones, 2-up from `sm`/`md`, and full desktop navigation from `lg` (1024 px).
 
 Tokens live in [`src/app/globals.css`](src/app/globals.css) as CSS variables, mapped to Tailwind with `@theme`.
@@ -218,13 +221,13 @@ src/
 │   ├── page.tsx            # 🏠 home
 │   ├── about-aws/ about-sbg/ community/ cavendish/
 │   ├── activities/ events/ team/ resources/
-│   ├── layout.tsx          # header, footer, theme boot script, font
+│   ├── layout.tsx          # header, footer, theme boot script, fonts
 │   └── globals.css         # 🎨 tokens, themes, motion
 ├── components/             # 🧱 UI building blocks (EventTicket, TileStrip, …)
 ├── data/                   # 🗂️ events.ts · team.ts · links.ts · site.ts
 ├── app/icon.svg            # 🟧 favicon (pixel mark) + favicon.ico / apple-icon.png
 ├── lib/dates.ts            # 🕒 Kampala "today" (cached hourly) + formatters
-└── fonts/                  # 🔤 self-hosted Bricolage Grotesque (OFL)
+└── fonts/                  # 🔤 self-hosted Google Sans Flex + Code (OFL)
 ```
 
 </details>
