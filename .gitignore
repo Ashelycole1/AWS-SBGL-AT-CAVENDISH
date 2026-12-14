@@ -43,5 +43,6 @@ next-env.d.ts
 # Craft Anything study output (contains the reference site’s own screenshots/text; kept local only)
 /research/capture/
 /research/crops/
+/research/check/
 /research/*.cany/
 /research/wk_*.json
