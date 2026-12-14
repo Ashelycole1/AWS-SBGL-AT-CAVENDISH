@@ -60,7 +60,7 @@ export function Terminal() {
           $ aws sbg init --chapter cavendish
           <span aria-hidden="true" className="ml-1 inline-block h-3 w-1.5 translate-y-0.5 animate-blink bg-[#6be63e]" />
         </span>
-        <span className="text-[#6be63e]">af-south-1</span>
+        <span className="shrink-0 whitespace-nowrap text-[#6be63e]">af-south-1</span>
       </figcaption>
     </figure>
   );
