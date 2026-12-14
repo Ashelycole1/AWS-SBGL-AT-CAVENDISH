@@ -69,8 +69,12 @@
 
 /* ── Base ────────────────────────────────────────────────────── */
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth only for in-page link jumps (focus moves), not for scripted scrolling. */
+html:focus-within {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -154,7 +158,7 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within {
     scroll-behavior: auto;
   }
   *,
