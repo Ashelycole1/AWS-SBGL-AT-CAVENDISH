@@ -124,7 +124,7 @@ export default async function HomePage() {
             <Terminal />
             <div aria-hidden="true" className="ml-auto mt-6 hidden w-fit grid-cols-5 border border-line sm:grid">
               {Array.from({ length: 20 }, (_, i) =>
-                [1, 3, 7, 10, 13, 16, 18].includes(i) ? (
+                [0, 2, 6, 8, 11, 13, 15, 17].includes(i) ? (
                   <span key={i} className="h-14 w-14" />
                 ) : (
                   <Glyph key={i} size={56} {...pick(i, 1)} />
