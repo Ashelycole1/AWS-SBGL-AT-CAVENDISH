@@ -3,7 +3,7 @@ import { BookOpen, Presentation, Tv } from "lucide-react";
 import { JoinBanner } from "@/components/JoinBanner";
 import { ExternalButton, RouteButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
-import { Container, SectionHeading } from "@/components/SectionHeading";
+import { Container } from "@/components/SectionHeading";
 import { TileStrip } from "@/components/TileStrip";
 import { events } from "@/data/events";
 import type { LinkKey } from "@/data/links";
