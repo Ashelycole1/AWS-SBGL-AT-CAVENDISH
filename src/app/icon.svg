@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>AWS Student Builder Group, Cavendish</title>
+  <rect width="32" height="32" rx="7" fill="#21164A"/>
+  <g transform="translate(5 5)" shape-rendering="crispEdges">
+    <rect x="0"     y="0"     width="5.5" height="5.5" fill="#FF9900"/>
+    <rect x="5.5"   y="0"     width="5.5" height="5.5" fill="#3A2C7A"/>
+    <rect x="11"    y="0"     width="5.5" height="5.5" fill="#8C7CF0"/>
+    <rect x="16.5"  y="0"     width="5.5" height="5.5" fill="#FF9900"/>
+    <rect x="0"     y="5.5"   width="5.5" height="5.5" fill="#8C7CF0"/>
+    <rect x="5.5"   y="5.5"   width="5.5" height="5.5" fill="#FF9900"/>
+    <rect x="11"    y="5.5"   width="5.5" height="5.5" fill="#FFD59A"/>
+    <rect x="16.5"  y="5.5"   width="5.5" height="5.5" fill="#3A2C7A"/>
+    <rect x="0"     y="11"    width="5.5" height="5.5" fill="#3A2C7A"/>
+    <rect x="5.5"   y="11"    width="5.5" height="5.5" fill="#FFD59A"/>
+    <rect x="11"    y="11"    width="5.5" height="5.5" fill="#FF9900"/>
+    <rect x="16.5"  y="11"    width="5.5" height="5.5" fill="#8C7CF0"/>
+    <rect x="0"     y="16.5"  width="5.5" height="5.5" fill="#FF9900"/>
+    <rect x="5.5"   y="16.5"  width="5.5" height="5.5" fill="#8C7CF0"/>
+    <rect x="11"    y="16.5"  width="5.5" height="5.5" fill="#3A2C7A"/>
+    <rect x="16.5"  y="16.5"  width="5.5" height="5.5" fill="#DCD6FA"/>
+  </g>
+</svg>
