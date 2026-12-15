@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Clock, FileText } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Clock, FileText, CirclePlay } from "lucide-react";
 import { ExternalButton } from "@/components/LinkButton";
 import { PageHero } from "@/components/PageHero";
 import { Container, SectionHeading } from "@/components/SectionHeading";
 import { TileStrip } from "@/components/TileStrip";
 import { links, type LinkKey } from "@/data/links";
+import { videos } from "@/data/videos";
 
 export const metadata: Metadata = {
   title: "Learning Resources",
@@ -69,6 +71,57 @@ export default function ResourcesPage() {
                 </li>
               );
             })}
+          </ul>
+        </Container>
+      </section>
+
+      <TileStrip label="Video Courses • Free on YouTube" seed={19} />
+
+      <section aria-labelledby="videos-title" className="py-16 md:py-20">
+        <Container>
+          <SectionHeading
+            id="videos-title"
+            title="Free video courses"
+            lead="Full-length courses and re:Invent talks on cloud, DevOps, security, system design and generative AI. All free on YouTube."
+            glyph="ring"
+            tone="blue"
+            seed={9}
+          />
+          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map(({ youtubeId, title, channel, duration, level, track }) => (
+              <li key={youtubeId} className="bg-panel">
+                <a
+                  href={`https://www.youtube.com/watch?v=${youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col transition-colors hover:bg-panel-2"
+                >
+                  <span className="relative block aspect-video overflow-hidden border-b border-line bg-panel-2">
+                    <Image
+                      src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                    />
+                    <span className="absolute bottom-2 right-2 flex items-center gap-1 bg-black/80 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                      <Clock aria-hidden="true" size={10} /> {duration}
+                    </span>
+                  </span>
+                  <span className="flex flex-1 flex-col p-5">
+                    <span className="font-mono text-[11px] text-green-ink">
+                      {track} • {level}
+                    </span>
+                    <span className="mt-2 block text-sm font-semibold leading-snug">{title}</span>
+                    <span className="mt-auto flex items-center gap-1.5 pt-4 text-xs text-muted">
+                      <CirclePlay aria-hidden="true" size={13} className="group-hover:text-green-ink" />
+                      {channel}
+                    </span>
+                    <span className="sr-only">(opens YouTube in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
           </ul>
         </Container>
       </section>
